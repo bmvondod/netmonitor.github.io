@@ -5,8 +5,8 @@ measures useful traffic, protocol overhead, retransmissions, latency, network
 availability, and data-bundle consumption.
 
 The site is designed for static publication on GitHub Pages. It uses a neutral,
-responsive 12-column layout, an English/French language switch, and download
-cards for Windows and Ubuntu.
+responsive 12-column layout, an English/French language switch, and Windows and
+Ubuntu download links hosted in the project's shared Google Drive folder.
 
 ## Requirements
 
@@ -23,20 +23,11 @@ npm run dev
 Open the local address displayed in the terminal, normally
 `http://localhost:3000`.
 
-## Add the installers
+## Publish installers
 
-Copy the release files into `public/downloads/` with these exact names:
-
-```text
-NetMonitor-Windows-x64-Setup.exe
-NetMonitor-Ubuntu-amd64.deb
-```
-
-The download buttons use relative URLs, so they continue to work when the site
-is hosted under a GitHub Pages repository path.
-
-Do not commit placeholder files with installer extensions. Publish only tested,
-signed release artifacts.
+Upload tested, signed Windows and Ubuntu installers to the shared Google Drive
+folder linked from `app/page.tsx`. Keep binaries out of this repository so the
+GitHub Pages artifact stays small.
 
 ## Build
 
@@ -75,7 +66,6 @@ site, creates the static export, and deploys `dist/client/`.
 
 ```text
 app/                         Page, layout, metadata, and global styles
-public/downloads/            NetMonitor installer files
 public/netmonitor-social.png Social sharing image
 scripts/export-static.mjs    GitHub Pages static-export helper
 .github/workflows/pages.yml  Automatic Pages deployment

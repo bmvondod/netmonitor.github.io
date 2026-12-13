@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  Activity, ArrowDownToLine, ArrowRight, Check, CloudOff, Code2, Download,
+  Activity, ArrowDownToLine, ArrowRight, Check, CloudOff, Code2, ExternalLink,
   Gauge, Languages, Laptop, Network, PackageCheck, RefreshCw, ShieldCheck,
   Signal, Terminal, Wifi, WifiOff,
 } from "lucide-react";
@@ -34,7 +34,7 @@ const COPY = {
     retransmissions: "Retransmissions", measuredTotal: "Measured total", delta: "4.6 MB operator delta",
     free: "Free to use", startTitle: "Start measuring in two minutes.",
     startText: "No account, subscription, or cloud service. Download the installer for your system and keep every capture local.",
-    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu 22.04+ · amd64",
+    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu 22.04+ · amd64", drive: "Open Google Drive",
     gettingStarted: "GETTING STARTED", threeSteps: "Three steps. No account.",
     steps: [["Install NetMonitor", "Open the signed installer for your system."], ["Select an interface", "Choose Wi-Fi, Ethernet, or mobile tethering."], ["Mark your bundle", "Enter its size and start the local capture."]],
     promises: [["Always free", "No subscription or usage limit"], ["Private by design", "Headers and byte counts only"], ["Open evidence", "Export CSV and JSON"]],
@@ -67,7 +67,7 @@ const COPY = {
     retransmissions: "Retransmissions", measuredTotal: "Total mesuré", delta: "Écart opérateur de 4,6 Mo",
     free: "Utilisation gratuite", startTitle: "Commencez à mesurer en deux minutes.",
     startText: "Sans compte, abonnement ni service cloud. Téléchargez l’installateur adapté et conservez chaque capture en local.",
-    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu 22.04+ · amd64",
+    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu 22.04+ · amd64", drive: "Ouvrir Google Drive",
     gettingStarted: "PRISE EN MAIN", threeSteps: "Trois étapes. Aucun compte.",
     steps: [["Installez NetMonitor", "Ouvrez l’installateur signé adapté à votre système."], ["Choisissez une interface", "Sélectionnez le Wi-Fi, Ethernet ou le partage mobile."], ["Marquez votre forfait", "Saisissez sa taille puis démarrez la capture locale."]],
     promises: [["Toujours gratuit", "Sans abonnement ni limite d’utilisation"], ["Privé par conception", "Uniquement les en-têtes et volumes"], ["Preuves ouvertes", "Export CSV et JSON"]],
@@ -76,9 +76,10 @@ const COPY = {
   },
 };
 
+const DRIVE_URL = "https://drive.google.com/drive/folders/12yP6zjTBgz4nLGzTr0gDq_YHnRzjQw5D?usp=sharing";
 const downloads = [
-  { name: "Windows", file: "NetMonitor-Windows-x64-Setup.exe", icon: Laptop, detail: "windows" as const },
-  { name: "Ubuntu", file: "NetMonitor-Ubuntu-amd64.deb", icon: Terminal, detail: "ubuntu" as const },
+  { name: "Windows", icon: Laptop, detail: "windows" as const },
+  { name: "Ubuntu", icon: Terminal, detail: "ubuntu" as const },
 ];
 
 export default function Home() {
@@ -108,7 +109,7 @@ export default function Home() {
 
     <section id="compare" className="compare-section"><div className="shell grid-12 compare-grid"><div className="compare-copy"><div className="section-kicker">{c.compareKicker}</div><h2>{c.compareTitle}</h2><p>{c.compareText}</p><ul>{c.benefits.map(item => <li key={item}><Check/> {item}</li>)}</ul></div><div className="compare-panels"><article className="before-panel"><div className="panel-tag"><WifiOff/> {c.before}</div><p>{c.operator}</p><strong>1.31 GB</strong><span>{c.gone}</span><div className="unknown-bar"/></article><div className="panel-arrow"><ArrowRight/></div><article className="after-panel"><div className="panel-tag"><Activity/> {c.withProduct}</div><CostLine label={c.usefulData} value="548 MB"/><CostLine label={c.controlTraffic} value="119 MB"/><CostLine label={c.retransmissions} value="18.4 MB"/><CostLine label={c.measuredTotal} value="685.4 MB" total/><small>{c.delta}</small></article></div></div></section>
 
-    <section id="downloads" className="section shell downloads"><SectionHeading kicker={c.free} title={c.startTitle} text={c.startText}/><div className="download-grid grid-12">{downloads.map(({name,file,icon:Icon,detail})=><a className="download-card" key={name} href={`./downloads/${file}`} download><span className="os-icon"><Icon/></span><span><strong>{name}</strong><small>{c[detail]}</small></span><Download className="download-icon"/></a>)}</div><div className="getting-started grid-12"><div className="start-title"><span>{c.gettingStarted}</span><h3>{c.threeSteps}</h3></div><ol>{c.steps.map((step,index)=><li key={step[0]}><b>0{index+1}</b><span><strong>{step[0]}</strong><small>{step[1]}</small></span></li>)}</ol></div><div className="pricing-strip">{c.promises.map((promise,index)=>{const Icon=[CloudOff,ShieldCheck,Network][index]; return <div key={promise[0]}><Icon/><span><strong>{promise[0]}</strong><small>{promise[1]}</small></span></div>})}</div></section>
+    <section id="downloads" className="section shell downloads"><SectionHeading kicker={c.free} title={c.startTitle} text={c.startText}/><div className="download-grid grid-12">{downloads.map(({name,icon:Icon,detail})=><a className="download-card" key={name} href={DRIVE_URL} target="_blank" rel="noreferrer"><span className="os-icon"><Icon/></span><span><strong>{name}</strong><small>{c[detail]} · {c.drive}</small></span><ExternalLink className="download-icon"/></a>)}</div><div className="getting-started grid-12"><div className="start-title"><span>{c.gettingStarted}</span><h3>{c.threeSteps}</h3></div><ol>{c.steps.map((step,index)=><li key={step[0]}><b>0{index+1}</b><span><strong>{step[0]}</strong><small>{step[1]}</small></span></li>)}</ol></div><div className="pricing-strip">{c.promises.map((promise,index)=>{const Icon=[CloudOff,ShieldCheck,Network][index]; return <div key={promise[0]}><Icon/><span><strong>{promise[0]}</strong><small>{promise[1]}</small></span></div>})}</div></section>
 
     <footer><div className="shell"><a className="brand" href="#top"><span className="brand-mark"><Wifi size={16}/></span>NetMonitor</a><p>{c.footer}</p><div><Code2 size={18}/><span>{c.source} · © 2026 NetMonitor</span></div></div></footer>
   </main>;

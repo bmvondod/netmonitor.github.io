@@ -1,9 +1,5 @@
 # NetMonitor release files
 
-Place the distributable installers in this directory before publishing:
-
-- `NetMonitor-Windows-x64-Setup.exe`
-- `NetMonitor-Ubuntu-amd64.deb`
-
-The website download cards use these relative paths, so they work from a GitHub
-Pages project site without repository-specific URLs.
+Installer binaries are hosted in the shared Google Drive folder linked from the
+website. Do not commit release binaries here; keeping them external avoids
+GitHub Pages and repository size limits.
