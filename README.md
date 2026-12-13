@@ -5,8 +5,8 @@ measures useful traffic, protocol overhead, retransmissions, latency, network
 availability, and data-bundle consumption.
 
 The site is designed for static publication on GitHub Pages. It uses a neutral,
-responsive 12-column layout and provides download cards for Windows, macOS, and
-Ubuntu.
+responsive 12-column layout, an English/French language switch, and download
+cards for Windows and Ubuntu.
 
 ## Requirements
 
@@ -29,7 +29,6 @@ Copy the release files into `public/downloads/` with these exact names:
 
 ```text
 NetMonitor-Windows-x64-Setup.exe
-NetMonitor-macOS-Universal.dmg
 NetMonitor-Ubuntu-amd64.deb
 ```
 

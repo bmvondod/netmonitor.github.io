@@ -10,8 +10,6 @@ if (!response.ok) throw new Error(`Static export failed: ${response.status}`);
 
 let html = await response.text();
 html = html
-  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-  .replace(/<link\b[^>]*rel="(?:modulepreload|preload)"[^>]*>/gi, "")
   .replaceAll('href="/', 'href="./')
   .replaceAll('src="/', 'src="./')
   .replaceAll("http://localhost:3000/netmonitor-social.png", "./netmonitor-social.png")
