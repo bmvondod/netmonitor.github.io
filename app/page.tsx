@@ -14,7 +14,7 @@ const COPY = {
     hero: "See what your data bundle actually pays for.",
     heroText: "Separate useful traffic from protocol overhead, retransmissions, and outages—without inspecting or storing your content.",
     download: "Download NetMonitor", how: "See how it works",
-    trust: "Free · Open source · Windows & Ubuntu",
+    trust: "Free · Open source · Windows, Ubuntu & Fedora",
     workflowKicker: "One capture, four answers", workflowTitle: "Make every megabyte explain itself.",
     workflowText: "NetMonitor turns low-level traffic into answers that make sense to anyone using a scarce or unreliable data bundle.",
     cards: [
@@ -34,11 +34,19 @@ const COPY = {
     retransmissions: "Retransmissions", measuredTotal: "Measured total", delta: "4.6 MB operator delta",
     free: "Free to use", startTitle: "Start measuring in two minutes.",
     startText: "No account, subscription, or cloud service. Download the installer for your system and keep every capture local.",
-    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu 22.04+ · amd64", drive: "Open Google Drive",
+    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu / Debian · amd64 · .deb", fedora: "Fedora · x86_64 · .rpm", drive: "Open installer folder",
     npcapTitle: "Windows prerequisite: install Npcap first",
     npcapText: "Packet capture requires the Npcap driver, which is not included in the fastNet installer. Install Npcap as administrator, leave WinPcap compatibility mode disabled, then install fastNet.",
     npcapAction: "Download Npcap from the official website",
     npcapOrder: ["Download and install Npcap", "Run the fastNet Windows installer", "Choose Wi-Fi or Ethernet and start capture"],
+    linuxTitle: "Linux: prepare packet-capture permissions first",
+    linuxText: "Install libpcap and the setcap utility before installing fastNet. This lets the package grant only the network-capture capabilities required by the application.",
+    ubuntuTitle: "Ubuntu / Debian (.deb)",
+    ubuntuSteps: ["Open a terminal in the folder containing the downloaded .deb file.", "Install the capture prerequisites.", "Install the local package and let APT resolve its dependencies.", "Verify the capture capabilities, then launch fastNet."],
+    fedoraTitle: "Fedora (.rpm)",
+    fedoraSteps: ["Open a terminal in the folder containing the downloaded .rpm file.", "Install the capture prerequisites.", "Install the local RPM package.", "Verify the capture capabilities, then launch fastNet."],
+    capabilityNote: "If getcap returns no capabilities, run the repair command once, then launch fastNet again.",
+    downloadAfter: "After completing the instructions above, open the installer folder:",
     gettingStarted: "GETTING STARTED", threeSteps: "Three steps. No account.",
     steps: [["Install NetMonitor", "Open the signed installer for your system."], ["Select an interface", "Choose Wi-Fi, Ethernet, or mobile tethering."], ["Mark your bundle", "Enter its size and start the local capture."]],
     promises: [["Always free", "No subscription or usage limit"], ["Private by design", "Headers and byte counts only"], ["Open evidence", "Export CSV and JSON"]],
@@ -51,7 +59,7 @@ const COPY = {
     hero: "Découvrez ce que votre forfait data paie réellement.",
     heroText: "Séparez le trafic utile des surcoûts du protocole, des retransmissions et des coupures—sans inspecter ni stocker vos contenus.",
     download: "Télécharger NetMonitor", how: "Voir comment ça marche",
-    trust: "Gratuit · Open source · Windows & Ubuntu",
+    trust: "Gratuit · Open source · Windows, Ubuntu & Fedora",
     workflowKicker: "Une capture, quatre réponses", workflowTitle: "Chaque mégaoctet devient explicable.",
     workflowText: "NetMonitor transforme le trafic réseau bas niveau en réponses claires pour toute personne utilisant un forfait limité ou une connexion instable.",
     cards: [
@@ -71,11 +79,19 @@ const COPY = {
     retransmissions: "Retransmissions", measuredTotal: "Total mesuré", delta: "Écart opérateur de 4,6 Mo",
     free: "Utilisation gratuite", startTitle: "Commencez à mesurer en deux minutes.",
     startText: "Sans compte, abonnement ni service cloud. Téléchargez l’installateur adapté et conservez chaque capture en local.",
-    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu 22.04+ · amd64", drive: "Ouvrir Google Drive",
+    windows: "Windows 10 / 11 · x64", ubuntu: "Ubuntu / Debian · amd64 · .deb", fedora: "Fedora · x86_64 · .rpm", drive: "Ouvrir le dossier des installateurs",
     npcapTitle: "Prérequis Windows : installez d’abord Npcap",
     npcapText: "La capture des paquets nécessite le pilote Npcap, qui n’est pas inclus dans l’installateur fastNet. Installez Npcap en tant qu’administrateur, laissez le mode de compatibilité WinPcap désactivé, puis installez fastNet.",
     npcapAction: "Télécharger Npcap depuis le site officiel",
     npcapOrder: ["Téléchargez et installez Npcap", "Lancez l’installateur Windows fastNet", "Choisissez le Wi-Fi ou Ethernet et démarrez la capture"],
+    linuxTitle: "Linux : préparez d’abord les permissions de capture",
+    linuxText: "Installez libpcap et l’utilitaire setcap avant fastNet. Le paquet pourra ainsi accorder uniquement les capacités réseau nécessaires à la capture.",
+    ubuntuTitle: "Ubuntu / Debian (.deb)",
+    ubuntuSteps: ["Ouvrez un terminal dans le dossier contenant le fichier .deb téléchargé.", "Installez les prérequis de capture.", "Installez le paquet local et laissez APT résoudre ses dépendances.", "Vérifiez les capacités de capture, puis lancez fastNet."],
+    fedoraTitle: "Fedora (.rpm)",
+    fedoraSteps: ["Ouvrez un terminal dans le dossier contenant le fichier .rpm téléchargé.", "Installez les prérequis de capture.", "Installez le paquet RPM local.", "Vérifiez les capacités de capture, puis lancez fastNet."],
+    capabilityNote: "Si getcap ne retourne aucune capacité, exécutez une fois la commande de réparation, puis relancez fastNet.",
+    downloadAfter: "Après avoir suivi les instructions ci-dessus, ouvrez le dossier des installateurs :",
     gettingStarted: "PRISE EN MAIN", threeSteps: "Trois étapes. Aucun compte.",
     steps: [["Installez NetMonitor", "Ouvrez l’installateur signé adapté à votre système."], ["Choisissez une interface", "Sélectionnez le Wi-Fi, Ethernet ou le partage mobile."], ["Marquez votre forfait", "Saisissez sa taille puis démarrez la capture locale."]],
     promises: [["Toujours gratuit", "Sans abonnement ni limite d’utilisation"], ["Privé par conception", "Uniquement les en-têtes et volumes"], ["Preuves ouvertes", "Export CSV et JSON"]],
@@ -89,6 +105,7 @@ const NPCAP_URL = "https://npcap.com/#download";
 const downloads = [
   { name: "Windows", icon: Laptop, detail: "windows" as const },
   { name: "Ubuntu", icon: Terminal, detail: "ubuntu" as const },
+  { name: "Fedora", icon: Terminal, detail: "fedora" as const },
 ];
 
 export default function Home() {
@@ -118,7 +135,7 @@ export default function Home() {
 
     <section id="compare" className="compare-section"><div className="shell grid-12 compare-grid"><div className="compare-copy"><div className="section-kicker">{c.compareKicker}</div><h2>{c.compareTitle}</h2><p>{c.compareText}</p><ul>{c.benefits.map(item => <li key={item}><Check/> {item}</li>)}</ul></div><div className="compare-panels"><article className="before-panel"><div className="panel-tag"><WifiOff/> {c.before}</div><p>{c.operator}</p><strong>1.31 GB</strong><span>{c.gone}</span><div className="unknown-bar"/></article><div className="panel-arrow"><ArrowRight/></div><article className="after-panel"><div className="panel-tag"><Activity/> {c.withProduct}</div><CostLine label={c.usefulData} value="548 MB"/><CostLine label={c.controlTraffic} value="119 MB"/><CostLine label={c.retransmissions} value="18.4 MB"/><CostLine label={c.measuredTotal} value="685.4 MB" total/><small>{c.delta}</small></article></div></div></section>
 
-    <section id="downloads" className="section shell downloads"><SectionHeading kicker={c.free} title={c.startTitle} text={c.startText}/><div className="npcap-notice"><span className="npcap-icon"><ShieldCheck/></span><div className="npcap-copy"><strong>{c.npcapTitle}</strong><p>{c.npcapText}</p><ol>{c.npcapOrder.map((step,index)=><li key={step}><b>{index+1}</b><span>{step}</span></li>)}</ol></div><a href={NPCAP_URL} target="_blank" rel="noreferrer">{c.npcapAction}<ExternalLink/></a></div><div className="download-grid grid-12">{downloads.map(({name,icon:Icon,detail})=><a className="download-card" key={name} href={DRIVE_URL} target="_blank" rel="noreferrer"><span className="os-icon"><Icon/></span><span><strong>{name}</strong><small>{c[detail]} · {c.drive}</small></span><ExternalLink className="download-icon"/></a>)}</div><div className="getting-started grid-12"><div className="start-title"><span>{c.gettingStarted}</span><h3>{c.threeSteps}</h3></div><ol>{c.steps.map((step,index)=><li key={step[0]}><b>0{index+1}</b><span><strong>{step[0]}</strong><small>{step[1]}</small></span></li>)}</ol></div><div className="pricing-strip">{c.promises.map((promise,index)=>{const Icon=[CloudOff,ShieldCheck,Network][index]; return <div key={promise[0]}><Icon/><span><strong>{promise[0]}</strong><small>{promise[1]}</small></span></div>})}</div></section>
+    <section id="downloads" className="section shell downloads"><SectionHeading kicker={c.free} title={c.startTitle} text={c.startText}/><div className="npcap-notice"><span className="npcap-icon"><ShieldCheck/></span><div className="npcap-copy"><strong>{c.npcapTitle}</strong><p>{c.npcapText}</p><ol>{c.npcapOrder.map((step,index)=><li key={step}><b>{index+1}</b><span>{step}</span></li>)}</ol></div><a href={NPCAP_URL} target="_blank" rel="noreferrer">{c.npcapAction}<ExternalLink/></a></div><LinuxInstallGuide c={c}/><p className="download-after">{c.downloadAfter}</p><div className="download-grid grid-12">{downloads.map(({name,icon:Icon,detail})=><a className="download-card" key={name} href={DRIVE_URL} target="_blank" rel="noreferrer"><span className="os-icon"><Icon/></span><span><strong>{name}</strong><small>{c[detail]} · {c.drive}</small></span><ExternalLink className="download-icon"/></a>)}</div><div className="getting-started grid-12"><div className="start-title"><span>{c.gettingStarted}</span><h3>{c.threeSteps}</h3></div><ol>{c.steps.map((step,index)=><li key={step[0]}><b>0{index+1}</b><span><strong>{step[0]}</strong><small>{step[1]}</small></span></li>)}</ol></div><div className="pricing-strip">{c.promises.map((promise,index)=>{const Icon=[CloudOff,ShieldCheck,Network][index]; return <div key={promise[0]}><Icon/><span><strong>{promise[0]}</strong><small>{promise[1]}</small></span></div>})}</div></section>
 
     <footer><div className="shell"><a className="brand" href="#top"><span className="brand-mark"><Wifi size={16}/></span>NetMonitor</a><p>{c.footer}</p><div><Code2 size={18}/><span>{c.source} · © 2026 NetMonitor</span></div></div></footer>
   </main>;
@@ -128,4 +145,5 @@ type Copy = typeof COPY.en | typeof COPY.fr;
 function CardTitle({icon,label,text}:{icon:React.ReactNode;label:string;text:string}){return <div className="card-title"><span className="card-icon">{icon}</span><div><h3>{label}</h3><p>{text}</p></div></div>}
 function SectionHeading({kicker,title,text}:{kicker:string;title:string;text:string}){return <div className="section-heading grid-12"><div><div className="section-kicker">{kicker}</div><h2>{title}</h2></div><p>{text}</p></div>}
 function CostLine({label,value,total=false}:{label:string;value:string;total?:boolean}){return <div className={`cost-line${total ? " total" : ""}`}><span>{label}</span><strong>{value}</strong></div>}
+function LinuxInstallGuide({c}:{c:Copy}){const guides=[{title:c.ubuntuTitle,steps:c.ubuntuSteps,commands:["sudo apt update","sudo apt install libpcap0.8 libcap2-bin","sudo apt install ./fastNet-*.deb","getcap /opt/fastnet/fastNet.bin","fastnet-gui"],repair:"sudo setcap cap_net_raw,cap_net_admin=eip /opt/fastnet/fastNet.bin"},{title:c.fedoraTitle,steps:c.fedoraSteps,commands:["sudo dnf install libpcap libcap","sudo dnf install ./fastNet-*.rpm","getcap /opt/fastnet/fastNet.bin","fastnet-gui"],repair:"sudo setcap cap_net_raw,cap_net_admin=eip /opt/fastnet/fastNet.bin"}];return <div className="linux-guide"><div className="linux-guide-head"><span className="npcap-icon"><Terminal/></span><div><strong>{c.linuxTitle}</strong><p>{c.linuxText}</p></div></div><div className="linux-guide-grid">{guides.map(guide=><article key={guide.title}><h3>{guide.title}</h3><ol>{guide.steps.map((step,index)=><li key={step}><b>{index+1}</b><span>{step}</span></li>)}</ol><pre><code>{guide.commands.join("\n")}</code></pre><p>{c.capabilityNote}</p><pre className="repair"><code>{guide.repair}</code></pre></article>)}</div></div>}
 function DashboardPreview({c}:{c:Copy}){return <div className="product-card" aria-label="NetMonitor"><div className="preview-head"><div><span className="status-dot"/> {c.live}</div><span>Wi-Fi · 4m 18s</span></div><div className="preview-main"><div className="usage-ring"><span className="ring-value">1.31</span><span>{c.remaining}</span></div><div className="stat-stack"><div><span>{c.usefulData}</span><strong>743 MB</strong></div><div><span>{c.controlTraffic}</span><strong>119 MB</strong></div><div><span>{c.retransmissions}</span><strong>18.4 MB</strong></div></div></div><div className="chart-wrap"><div className="chart-label"><span>{c.bundleUsage}</span><strong>34.5%</strong></div><svg viewBox="0 0 580 104" aria-label={c.bundleUsage}><path className="gridline" d="M0 24H580M0 58H580M0 92H580"/><path className="area" d="M0 94C44 91 61 85 94 83S150 68 188 73 237 56 280 60 336 42 377 47 427 30 466 37 526 20 580 16V104H0Z"/><path className="line" d="M0 94C44 91 61 85 94 83S150 68 188 73 237 56 280 60 336 42 377 47 427 30 466 37 526 20 580 16"/></svg></div></div>}

@@ -5,8 +5,9 @@ measures useful traffic, protocol overhead, retransmissions, latency, network
 availability, and data-bundle consumption.
 
 The site is designed for static publication on GitHub Pages. It uses a neutral,
-responsive 12-column layout, an English/French language switch, and Windows and
-Ubuntu download links hosted in the project's shared Google Drive folder.
+responsive 12-column layout, an English/French language switch, and Windows,
+Ubuntu `.deb`, and Fedora `.rpm` download links hosted in the project's shared
+Google Drive folder.
 
 ## Requirements
 
@@ -25,9 +26,9 @@ Open the local address displayed in the terminal, normally
 
 ## Publish installers
 
-Upload tested, signed Windows and Ubuntu installers to the shared Google Drive
-folder linked from `app/page.tsx`. Keep binaries out of this repository so the
-GitHub Pages artifact stays small.
+Upload tested Windows, Ubuntu `.deb`, and Fedora `.rpm` installers to the shared
+Google Drive folder linked from `app/page.tsx`. Keep binaries out of this
+repository so the GitHub Pages artifact stays small.
 
 ## Build
 
